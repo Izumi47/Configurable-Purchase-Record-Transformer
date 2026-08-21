@@ -1,0 +1,4 @@
+[tool.pyright]
+include = ["main.py", "purchase_transformer", "tests"]
+exclude = ["Inputs", "Mappings", "Outputs", "Logs"]
+typeCheckingMode = "standard"

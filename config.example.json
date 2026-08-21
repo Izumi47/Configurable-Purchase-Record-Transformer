@@ -1,0 +1,133 @@
+{
+  "file_paths": {
+    "input_folder": "<INPUT_FOLDER>",
+    "source_csv_pattern": "<SOURCE_CSV_PATTERN>",
+    "source_csv_keywords": [
+      "<SOURCE_FILENAME_KEYWORD>"
+    ],
+    "output_folder": "<OUTPUT_FOLDER>",
+    "log_folder": "<LOG_FOLDER>"
+  },
+  "output": {
+    "columns": 68,
+    "template_header_rows": 4,
+    "prefix": "<OUTPUT_FILENAME_PREFIX>",
+    "formats": [
+      "csv"
+    ],
+    "remove_columns": []
+  },
+  "supplier": {
+    "prefix": "<OPTIONAL_SUPPLIER_PREFIX>",
+    "apply_prefix": false
+  },
+  "tag": {
+    "object_number": "<TAG_OBJECT_NUMBER>",
+    "name": "<TAG_NAME>"
+  },
+  "padding": {
+    "length": 10,
+    "char": "0",
+    "side": "left"
+  },
+  "defaults": {
+    "submit_for_approval": "No",
+    "department_name": "Not Applicable",
+    "transmission_method": "do_not_transmit",
+    "supplier_aux_part_num": "0",
+    "confirm_by_hours": "0",
+    "order_confirmation_level": "0",
+    "chart_of_account": "0",
+    "account_segment": "0"
+  },
+  "segment_rules": {
+    "override_keyword": "<OPTIONAL_OVERRIDE_KEYWORD>",
+    "override_segment": "<OVERRIDE_SEGMENT_VALUE>",
+    "primary_source_segments": [
+      "<PRIMARY_SOURCE_SEGMENT>"
+    ],
+    "primary_target_segment": "<PRIMARY_TARGET_SEGMENT>",
+    "general_source_segments": [
+      "<GENERAL_SOURCE_SEGMENT>"
+    ],
+    "project_source_segments": [
+      "<PROJECT_SOURCE_SEGMENT>"
+    ],
+    "segment_3_source_segments": [
+      "<SEGMENT_3_SOURCE_SEGMENT>"
+    ]
+  },
+  "logging": {
+    "level": "INFO",
+    "console_output": true
+  },
+  "lookup_tables": {
+    "chart_of_account": {
+      "file": "Mappings/<CHART_OF_ACCOUNT_LOOKUP_FILE>",
+      "sheet": "<CHART_OF_ACCOUNT_SHEET>",
+      "key_column": 0,
+      "value_column": 1,
+      "has_header": true
+    },
+    "supplier": {
+      "file": "Mappings/<SUPPLIER_LOOKUP_FILE>",
+      "sheet": "<SUPPLIER_SHEET>",
+      "key_column": 0,
+      "value_column": 1,
+      "has_header": true
+    },
+    "segment_2_primary": {
+      "file": "Mappings/<PRIMARY_SEGMENT_LOOKUP_FILE>",
+      "sheet": "<PRIMARY_SEGMENT_SHEET>",
+      "key_column": 0,
+      "value_column": 1,
+      "header_rows": 1,
+      "normalize_keys": true
+    },
+    "segment_2_fallback": {
+      "file": "Mappings/<FALLBACK_SEGMENT_LOOKUP_FILE>",
+      "sheet": "<FALLBACK_SEGMENT_SHEET>",
+      "key_column": 0,
+      "value_column": 1,
+      "has_header": true,
+      "normalize_keys": true,
+      "preserve_blank_values": true
+    },
+    "segment_2_general": {
+      "file": "Mappings/<GENERAL_SEGMENT_LOOKUP_FILE>",
+      "sheet": "<GENERAL_SEGMENT_SHEET>",
+      "key_column": 0,
+      "value_column": 1,
+      "has_header": true
+    },
+    "segment_2_project": {
+      "file": "Mappings/<PROJECT_SEGMENT_LOOKUP_FILE>",
+      "sheet": "<PROJECT_SEGMENT_SHEET>",
+      "key_column": 0,
+      "value_column": 1,
+      "match_normalized_keys": true,
+      "has_header": true
+    },
+    "segment_3": {
+      "file": "Mappings/<SEGMENT_3_LOOKUP_FILE>",
+      "sheet": "<SEGMENT_3_SHEET>",
+      "key_column": 0,
+      "value_column": 1,
+      "has_header": true
+    },
+    "product": {
+      "file": "Mappings/<PRODUCT_LOOKUP_FILE>",
+      "sheet": "<PRODUCT_SHEET>",
+      "key_column": 0,
+      "value_column": 1,
+      "has_header": true
+    },
+    "account": {
+      "file": "Mappings/<ACCOUNT_LOOKUP_FILE>",
+      "sheet": "<ACCOUNT_SHEET>",
+      "key_column": 0,
+      "value_column": 1,
+      "has_header": true
+    }
+  }
+}

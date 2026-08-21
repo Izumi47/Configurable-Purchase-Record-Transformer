@@ -1,0 +1,47 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local configuration and secrets
+config.json
+config.local.json
+*.local.json
+*.secret.json
+.env
+.env.*
+!.env.example
+
+# User-provided source, mapping, and generated business files
+Inputs/*
+!Inputs/README.md
+Mappings/*
+!Mappings/README.md
+Outputs/*
+!Outputs/README.md
+Logs/*
+!Logs/README.md
+*.csv
+*.xls
+*.xlsx
+*.xlsm
+*.xltx
+*.xltm
+
+# Build and packaging output
+dist/
+build/
+*.spec
+*.exe
+*.zip
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

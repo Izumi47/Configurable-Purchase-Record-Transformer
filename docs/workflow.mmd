@@ -1,0 +1,41 @@
+---
+config:
+  layout: dagre
+  theme: neutral
+  look: neo
+---
+flowchart LR
+    start([Start])
+    source[(Source export)]
+    mappings[(Reference mappings)]
+    preparer[Preparer]
+    reviewer[Reviewer]
+    target[(Target import system)]
+
+    receiveSource[Place source CSV in configured input folder]
+    receiveMappings[Place compatible mappings in configured mapping folder]
+    configure[Set private configuration values]
+    run[Run dry run]
+    discover[Select latest matching CSV]
+    validate[Validate source structure and mappings]
+    valid{Valid inputs?}
+    correct[Correct input, mappings, or configuration]
+    group[Group records]
+    transform[Translate configured values]
+    generate[Write output CSV and processing log]
+    review[Review output]
+    approved{Approved?}
+    revise[Update local inputs and rerun]
+    deliver[Manually deliver approved file]
+    finish([End])
+
+    source --> receiveSource
+    mappings --> receiveMappings
+    receiveSource --> preparer
+    receiveMappings --> preparer
+    preparer --> configure --> run --> discover --> validate --> valid
+    valid -- No --> correct --> preparer
+    valid -- Yes --> group --> transform --> generate --> review --> approved
+    reviewer -. reviews .-> approved
+    approved -- No --> revise --> run
+    approved -- Yes --> deliver --> target --> finish
